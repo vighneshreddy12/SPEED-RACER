@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Racer - Car Racing Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">🏎️ SPEED RACER</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Speed:</span>
+                    <span id="speed">0</span> km/h
+                </div>
+                <div class="stat">
+                    <span class="stat-label">High Score:</span>
+                    <span id="highScore">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Level:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <!-- Mobile Touch Controls -->
+            <div class="mobile-controls" id="mobileControls">
+                <div class="touch-controls">
+                    <div class="control-row">
+                        <button class="touch-btn" id="leftBtn">⬅️</button>
+                        <button class="touch-btn" id="rightBtn">➡️</button>
+                    </div>
+                    <div class="control-row">
+                        <button class="touch-btn" id="upBtn">⬆️</button>
+                        <button class="touch-btn" id="downBtn">⬇️</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-overlay" id="gameOverlay">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">Welcome to Speed Racer!</h2>
+                    <p id="overlayMessage">Use arrow keys to control your car. Avoid obstacles and collect coins!</p>
+                    <button id="startBtn" class="game-btn">Start Game</button>
+                    <button id="leaderboardBtn" class="game-btn secondary">Leaderboard</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-info">
+                <h3>🎮 Controls:</h3>
+                <div class="control-grid">
+                    <div class="control-item">
+                        <span class="key">⬅️ ➡️</span>
+                        <span class="action">Move Left/Right</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">⬆️ ⬇️</span>
+                        <span class="action">Speed Up/Slow Down</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">SPACE</span>
+                        <span class="action">Pause/Resume</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-settings">
+                <h3>⚙️ Settings:</h3>
+                <div class="setting-item">
+                    <label for="soundToggle">🔊 Sound Effects:</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="musicToggle">🎵 Background Music:</label>
+                    <input type="checkbox" id="musicToggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label for="difficulty">🎯 Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🏆 Leaderboard</h2>
+            <div id="leaderboardList"></div>
+            <div class="player-form">
+                <h3>Save Your Score</h3>
+                <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+                <button id="saveScoreBtn" class="game-btn">Save Score</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>
